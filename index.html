@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Unlimited AI Studio</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: #fff; padding: 20px; max-width: 500px; margin: auto; }
+    h1 { text-align: center; font-size: 22px; margin-bottom: 5px; }
+    p.sub { text-align: center; color: #aaa; font-size: 13px; margin-top: 0; }
+    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
+    select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
+    select, input, textarea { background: #1e1e1e; color: #fff; border: 1px solid #333; }
+    button { background: #25D366; color: #000; font-weight: bold; cursor: pointer; margin-top: 20px; }
+    button:disabled { background: #444; color: #888; }
+    #status { margin-top: 12px; font-size: 13px; color: #25D366; text-align: center; }
+    #result { margin-top: 15px; text-align: center; }
+    img { max-width: 100%; border-radius: 10px; border: 1px solid #333; }
+  </style>
+</head>
+<body>
+  <h1>My AI Image Studio</h1>
+  <p class="sub">Multi-Server Rotation + Unlimited Text Mode</p>
+
+  <label>1. Choose Mode:</label>
+  <select id="mode">
+    <option value="text">Text-to-Image (Unlimited Free)</option>
+    <option value="face">Keep Face (Multi-Server Rotation)</option>
+    <option value="edit">Edit / Restyle Photo (Non-Face)</option>
+  </select>
+
+  <label>2. Upload Photo (For Keep Face or Edit):</label>
+  <input type="file" id="imageInput" accept="image/*">
+
+  <label>3. Describe What You Want:</label>
+  <textarea id="prompt" rows="3" placeholder="Describe your image or changes..."></textarea>
+
+  <button id="generateBtn" onclick="generateImage()">Generate Image</button>
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <script type="module">
+    import { Client } from "https://jsdelivr.net";
+
+    const FACE_SERVERS = [
+      "InstantX/InstantID",
+      "yanze/PuLID",
+      "TencentARC/PhotoMaker-V2"
+    ];
+
+    const EDIT_SERVERS = [
+      "black-forest-labs/FLUX.1-schnell",
+      "timbrooks/instruct-pix2pix"
+    ];
+
+    window.generateImage = async function() {
+      const mode = document.getElementById("mode").value;
+      const prompt = document.getElementById("prompt").value.trim();
+      const fileInput = document.getElementById("imageInput").files[0];
+      const btn = document.getElementById("generateBtn");
+      const status = document.getElementById("status");
+      const resultDiv = document.getElementById("result");
+
+      if (!prompt) return alert("Please enter a prompt first!");
+      if ((mode === "face" || mode === "edit") && !fileInput) {
+        return alert("Please upload a photo for this mode!");
+      }
+
+      btn.disabled = true;
+      resultDiv.innerHTML = "";
+
+      if (mode === "text") {
+        status.innerText = "Generating unlimited image...";
+        const seed = Math.floor(Math.random() * 1000000);
+        const url = `https://pollinations.ai{encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}&nologo=true`;
+        const img = new Image();
+        img.onload = () => {
+          resultDiv.innerHTML = `<img src="${url}" alt="Generated Image">`;
+          status.innerText = "Done! (0 quota used)";
+          btn.disabled = false;
+        };
+        img.onerror = () => {
+          status.innerText = "Server busy, tap Generate again.";
+          btn.disabled = false;
+        };
+        img.src = url;
+        return;
+      }
+
+      const serverList = mode === "face" ? FACE_SERVERS : EDIT_SERVERS;
+      let success = false;
+
+      for (let i = 0; i < serverList.length; i++) {
+        const space = serverList[i];
+        status.innerText = `Trying free server ${i + 1} of ${serverList.length} (${space.split('/')[1]})...`;
+        try {
+          const client = await Client.connect(space);
+          const apiInfo = await client.view_api();
+          const endpoint = Object.keys(apiInfo.named_endpoints)[0] || "/predict";
+          const res = await client.predict(endpoint, [fileInput, prompt]);
+          
+          const output = Array.isArray(res.data) ? res.data[0] : res.data;
+          const imgUrl = output?.url || output;
+          if (imgUrl) {
+            resultDiv.innerHTML = `<img src="${imgUrl}" alt="Generated Image">`;
+            status.innerText = `Success via ${space.split('/')[1]}!`;
+            success = true;
+            break;
+          }
+        } catch (e) {
+          console.log(`Server ${space} busy or full, switching to next...`);
+        }
+      }
+
+      if (!success) {
+        status.innerText = "All free servers are currently busy—wait 1 minute and try again.";
+      }
+      btn.disabled = false;
+    };
+  </script>
+</body>
+</html>
