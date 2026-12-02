@@ -2,121 +2,185 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Unlimited AI Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Universal AI Studio • WhatsApp • Gemini • Google AI</title>
   <style>
-    body { font-family: sans-serif; background: #121212; color: #fff; padding: 20px; max-width: 500px; margin: auto; }
-    h1 { text-align: center; font-size: 22px; margin-bottom: 5px; }
-    p.sub { text-align: center; color: #aaa; font-size: 13px; margin-top: 0; }
-    label { display: block; margin-top: 15px; font-weight: bold; font-size: 14px; }
-    select, input, textarea, button { width: 100%; padding: 12px; margin-top: 8px; border-radius: 8px; border: none; font-size: 16px; box-sizing: border-box; }
-    select, input, textarea { background: #1e1e1e; color: #fff; border: 1px solid #333; }
-    button { background: #25D366; color: #000; font-weight: bold; cursor: pointer; margin-top: 20px; }
-    button:disabled { background: #444; color: #888; }
-    #status { margin-top: 12px; font-size: 13px; color: #25D366; text-align: center; }
-    #result { margin-top: 15px; text-align: center; }
-    img { max-width: 100%; border-radius: 10px; border: 1px solid #333; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    
+    :root {
+      --bg: #0b141a;
+      --header: #202c33;
+      --bot-bubble: #202c33;
+      --user-bubble: #005c4b;
+      --accent: #00a884;
+      --accent-text: #0b141a;
+      --input-bg: #2a3942;
+      --border: #2a3942;
+      --text: #e9edef;
+      --subtext: #8696a0;
+    }
+
+    body.theme-gemini {
+      --bg: #131314;
+      --header: #1e1f20;
+      --bot-bubble: #1e1f20;
+      --user-bubble: #282a2c;
+      --accent: #8ab4f8;
+      --accent-text: #131314;
+      --input-bg: #1e1f20;
+      --border: #3c4043;
+      --text: #e3e3e3;
+      --subtext: #9aa0a6;
+    }
+
+    body.theme-google {
+      --bg: #101214;
+      --header: #171717;
+      --bot-bubble: #1f2124;
+      --user-bubble: #28292c;
+      --accent: #4285f4;
+      --accent-text: #ffffff;
+      --input-bg: #202124;
+      --border: #3c4043;
+      --text: #e8eaed;
+      --subtext: #9aa0a6;
+    }
+
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; max-width: 720px; margin: auto; transition: background 0.25s; }
+
+    .platform-bar { background: #000; padding: 6px 10px; display: flex; justify-content: center; gap: 6px; border-bottom: 1px solid var(--border); }
+    .plat-btn { background: #1c1c1e; color: #aaa; border: 1px solid #333; padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .plat-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+    .header { background: var(--header); padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; }
+    body.theme-gemini .avatar { background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570); color: #fff; }
+    body.theme-google .avatar { background: conic-gradient(#ea4335 0deg 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg); color: #fff; }
+    .header-info h1 { font-size: 16px; font-weight: 600; }
+    .header-info p { font-size: 12px; color: var(--accent); }
+
+    .chat-box { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .msg { max-width: 85%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.45; word-wrap: break-word; }
+    .msg.bot { background: var(--bot-bubble); align-self: flex-start; border-top-left-radius: 4px; border: 1px solid var(--border); }
+    .msg.user { background: var(--user-bubble); align-self: flex-end; border-top-right-radius: 4px; }
+    body.theme-google .msg { max-width: 100%; border-radius: 14px; }
+
+    .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-top: 8px; }
+    .img-grid img, .single-img { width: 100%; border-radius: 10px; display: block; border: 1px solid var(--border); }
+    .dl-link { display: inline-block; margin-top: 8px; padding: 7px 14px; background: var(--accent); color: var(--accent-text); text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold; }
+
+    .mode-bar { background: var(--header); padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border); }
+    .chip { background: var(--bg); color: var(--subtext); border: 1px solid var(--border); padding: 6px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: var(--accent); color: var(--accent-text); font-weight: bold; border-color: var(--accent); }
+
+    #multiPreviewBar { display: none; background: var(--header); padding: 8px 12px; border-top: 1px solid var(--border); flex-direction: column; gap: 6px; }
+    .preview-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--accent); font-weight: 600; }
+    .clear-all { background: none; border: none; color: #ff6b6b; font-size: 12px; cursor: pointer; font-weight: bold; }
+    .thumb-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .thumb-strip img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--accent); flex-shrink: 0; }
+
+    .input-area { background: var(--header); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+    .attach-btn { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    #promptInput { flex: 1; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 11px 16px; border-radius: 24px; font-size: 15px; outline: none; }
+    .send-btn { background: var(--accent); border: none; color: var(--accent-text); width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .send-btn:disabled { opacity: 0.4; }
   </style>
 </head>
-<body>
-  <h1>My AI Image Studio</h1>
-  <p class="sub">Multi-Server Rotation + Unlimited Text Mode</p>
+<body class="theme-whatsapp">
 
-  <label>1. Choose Mode:</label>
-  <select id="mode">
-    <option value="text">Text-to-Image (Unlimited Free)</option>
-    <option value="face">Keep Face (Multi-Server Rotation)</option>
-    <option value="edit">Edit / Restyle Photo (Non-Face)</option>
-  </select>
+  <div class="platform-bar">
+    <button class="plat-btn active" data-theme="whatsapp">WhatsApp Meta AI</button>
+    <button class="plat-btn" data-theme="gemini">Gemini AI</button>
+    <button class="plat-btn" data-theme="google">Google AI Mode</button>
+  </div>
 
-  <label>2. Upload Photo (For Keep Face or Edit):</label>
-  <input type="file" id="imageInput" accept="image/*">
+  <div class="header">
+    <div class="avatar" id="brandAvatar">AI</div>
+    <div class="header-info">
+      <h1 id="brandTitle">Meta AI Studio</h1>
+      <p id="statusText">Online • Unlimited Free AI • Multi-Photo Ready</p>
+    </div>
+  </div>
 
-  <label>3. Describe What You Want:</label>
-  <textarea id="prompt" rows="3" placeholder="Describe your image or changes..."></textarea>
+  <div class="chat-box" id="chatBox">
+    <div class="msg bot">
+      ✨ <b>All-in-One Free AI Studio Ready!</b><br><br>
+      • <b>Switch Looks Above:</b> Tap <b>WhatsApp Meta AI</b>, <b>Gemini AI</b>, or <b>Google AI Mode</b> anytime.<br>
+      • <b>Multi-Photo Select (Up to 100):</b> Tap <b>+</b> to select multiple photos at once from your Photo Picker.<br>
+      • <b>Modes Below:</b> Use <b>Imagine</b>, <b>Keep Face</b>, <b>Edit / Multi-Photo</b>, or <b>AI Chat</b>.
+    </div>
+  </div>
 
-  <button id="generateBtn" onclick="generateImage()">Generate Image</button>
-  <div id="status"></div>
-  <div id="result"></div>
+  <div class="mode-bar">
+    <button class="chip active" data-mode="imagine">🎨 Imagine</button>
+    <button class="chip" data-mode="face">🤳 Keep Face</button>
+    <button class="chip" data-mode="multi">🖼️ Multi-Photo Edit</button>
+    <button class="chip" data-mode="chat">💬 AI Chat / Search</button>
+  </div>
 
-  <script type="module">
-    import { Client } from "https://jsdelivr.net";
+  <div id="multiPreviewBar">
+    <div class="preview-top">
+      <span id="photoCountText">0 / 100 photos selected</span>
+      <button type="button" class="clear-all" id="clearAllBtn">Clear All ✕</button>
+    </div>
+    <div class="thumb-strip" id="thumbStrip"></div>
+  </div>
 
-    const FACE_SERVERS = [
-      "InstantX/InstantID",
-      "yanze/PuLID",
-      "TencentARC/PhotoMaker-V2"
-    ];
+  <div class="input-area">
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
+    <button type="button" class="attach-btn" id="attachBtn" title="Select up to 100 photos">+</button>
+    <input type="text" id="promptInput" placeholder="Ask AI or describe your image...">
+    <button type="button" class="send-btn" id="sendBtn">➤</button>
+  </div>
 
-    const EDIT_SERVERS = [
-      "black-forest-labs/FLUX.1-schnell",
-      "timbrooks/instruct-pix2pix"
-    ];
+  <script>
+    let currentMode = "imagine";
+    let selectedFiles = [];
+    const MAX_PHOTOS = 100;
 
-    window.generateImage = async function() {
-      const mode = document.getElementById("mode").value;
-      const prompt = document.getElementById("prompt").value.trim();
-      const fileInput = document.getElementById("imageInput").files[0];
-      const btn = document.getElementById("generateBtn");
-      const status = document.getElementById("status");
-      const resultDiv = document.getElementById("result");
+    const chatBox = document.getElementById("chatBox");
+    const promptInput = document.getElementById("promptInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const fileInput = document.getElementById("fileInput");
+    const multiPreviewBar = document.getElementById("multiPreviewBar");
+    const photoCountText = document.getElementById("photoCountText");
+    const thumbStrip = document.getElementById("thumbStrip");
+    const statusText = document.getElementById("statusText");
 
-      if (!prompt) return alert("Please enter a prompt first!");
-      if ((mode === "face" || mode === "edit") && !fileInput) {
-        return alert("Please upload a photo for this mode!");
-      }
-
-      btn.disabled = true;
-      resultDiv.innerHTML = "";
-
-      if (mode === "text") {
-        status.innerText = "Generating unlimited image...";
-        const seed = Math.floor(Math.random() * 1000000);
-        const url = `https://pollinations.ai{encodeURIComponent(prompt)}?width=1024&height=1024&seed=${seed}&nologo=true`;
-        const img = new Image();
-        img.onload = () => {
-          resultDiv.innerHTML = `<img src="${url}" alt="Generated Image">`;
-          status.innerText = "Done! (0 quota used)";
-          btn.disabled = false;
-        };
-        img.onerror = () => {
-          status.innerText = "Server busy, tap Generate again.";
-          btn.disabled = false;
-        };
-        img.src = url;
-        return;
-      }
-
-      const serverList = mode === "face" ? FACE_SERVERS : EDIT_SERVERS;
-      let success = false;
-
-      for (let i = 0; i < serverList.length; i++) {
-        const space = serverList[i];
-        status.innerText = `Trying free server ${i + 1} of ${serverList.length} (${space.split('/')[1]})...`;
-        try {
-          const client = await Client.connect(space);
-          const apiInfo = await client.view_api();
-          const endpoint = Object.keys(apiInfo.named_endpoints)[0] || "/predict";
-          const res = await client.predict(endpoint, [fileInput, prompt]);
-          
-          const output = Array.isArray(res.data) ? res.data[0] : res.data;
-          const imgUrl = output?.url || output;
-          if (imgUrl) {
-            resultDiv.innerHTML = `<img src="${imgUrl}" alt="Generated Image">`;
-            status.innerText = `Success via ${space.split('/')[1]}!`;
-            success = true;
-            break;
-          }
-        } catch (e) {
-          console.log(`Server ${space} busy or full, switching to next...`);
+    document.querySelectorAll(".plat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".plat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const t = btn.dataset.theme;
+        document.body.className = "theme-" + t;
+        if (t === "whatsapp") {
+          document.getElementById("brandTitle").innerText = "Meta AI Studio";
+          document.getElementById("brandAvatar").innerText = "AI";
+          promptInput.placeholder = "Message Meta AI or describe an image...";
+        } else if (t === "gemini") {
+          document.getElementById("brandTitle").innerText = "Gemini AI Studio";
+          document.getElementById("brandAvatar").innerText = "✦";
+          promptInput.placeholder = "Enter a prompt for Gemini...";
+        } else {
+          document.getElementById("brandTitle").innerText = "Google AI Mode";
+          document.getElementById("brandAvatar").innerText = "G";
+          promptInput.placeholder = "Ask anything or generate images...";
         }
-      }
+      });
+    });
 
-      if (!success) {
-        status.innerText = "All free servers are currently busy—wait 1 minute and try again.";
-      }
-      btn.disabled = false;
-    };
-  </script>
-</body>
-</html>
+    document.querySelectorAll(".chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentMode = chip.dataset.mode;
+      });
+    });
+
+    document.getElementById("attachBtn").addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      const incoming = Array.from(fileInput.files);
+      if (!incoming.length) return;
+
+      const combined = [...selectedFiles, ...incoming];
+      if (combined.length > MAX_PHOTOS) {
