@@ -1,3 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Universal AI Studio</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:sans-serif}
+body{background:#0b141a;color:#e9edef;height:100vh;display:flex;flex-direction:column;max-width:720px;margin:auto}
+.top{background:#000;padding:8px;display:flex;gap:8px;justify-content:center;border-bottom:1px solid #222}
+.tbtn{background:#1c1c1e;color:#fff;border:1px solid #333;padding:6px 14px;border-radius:18px;font-size:13px;font-weight:bold;cursor:pointer}
+.tbtn.on{background:#00a884;color:#000;border-color:#00a884}
+.hdr{background:#202c33;padding:12px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid #2a3942}
+.av{width:38px;height:38px;border-radius:50%;background:#00a884;color:#000;display:flex;align-items:center;justify-content:center;font-weight:bold}
+#chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:85%;padding:12px 14px;border-radius:14px;font-size:15px;line-height:1.4;white-space:pre-wrap}
+.bot{background:#202c33;align-self:flex-start}
+.user{background:#005c4b;align-self:flex-end}
+.dl{display:inline-block;margin-top:8px;padding:7px 12px;border-radius:8px;background:#00a884;color:#000;text-decoration:none;font-size:13px;font-weight:bold}
+.modes{background:#202c33;padding:8px 12px;display:flex;gap:8px;overflow-x:auto;border-top:1px solid #2a3942}
+.chip{background:#2a3942;color:#e9edef;border:1px solid #3b4a54;padding:6px 12px;border-radius:16px;font-size:13px;cursor:pointer;white-space:nowrap}
+.chip.on{background:#00a884;color:#000;border-color:#00a884;font-weight:bold}
+.bar{background:#202c33;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.plus{background:#2a3942;border:1px solid #3b4a54;color:#e9edef;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
+#txt{flex:1;background:#2a3942;border:1px solid #3b4a54;color:#fff;padding:10px 14px;border-radius:20px;font-size:15px;outline:none}
+.send{background:#00a884;border:0;color:#000;width:40px;height:40px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
+#prev{background:#182229;padding:6px 12px;display:none;gap:6px;flex-wrap:wrap;align-items:center}
+#prev img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+img.out{width:100%;max-width:460px;border-radius:10px;margin-top:8px;display:block}
+</style>
+</head>
+<body>
+<div class="top">
+  <button class="tbtn on" onclick="setTheme(0,this)">WhatsApp Meta AI</button>
+  <button class="tbtn" onclick="setTheme(1,this)">Gemini AI</button>
+  <button class="tbtn" onclick="setTheme(2,this)">Google AI Mode</button>
+</div>
+<div class="hdr"><div class="av" id="av">AI</div><div><b id="ttl">Meta AI Studio</b><br><small id="st" style="color:#00a884">Online - Ready</small></div></div>
+<div id="chat"><div class="msg bot">Ready! Pick Imagine, Keep Face, Multi-Photo Edit, or AI Chat below.</div></div>
+<div id="prev"></div>
+<div class="modes">
+  <button class="chip on" onclick="setMode('imagine',this)">Imagine</button>
+  <button class="chip" onclick="setMode('face',this)">Keep Face</button>
+  <button class="chip" onclick="setMode('multi',this)">Multi-Photo Edit</button>
+  <button class="chip" onclick="setMode('chat',this)">AI Chat / Search</button>
+</div>
+<div class="bar">
+  <input type="file" id="fi" accept="image/*" multiple hidden onchange="loadFiles(this.files)">
+  <button class="plus" onclick="fi.click()">+</button>
+  <input type="text" id="txt" placeholder="Describe your image or edit..." onkeydown="if(event.key==='Enter')run()">
+  <button class="send" onclick="run()">&gt;</button>
+</div>
+<script>
+var IMGBB_KEY = '1395c5ddd3dae7873c5b18f6f488444b';
+var mode='imagine',imgs=[];
+function setTheme(i,b){
+  document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  var c=[['#0b141a','Meta AI Studio','AI'],['#131314','Gemini Studio','G'],['#101214','Google AI Mode','S']][i];
+  document.body.style.background=c[0];ttl.textContent=c[1];av.textContent=c[2];
+}
+function setMode(m,b){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));b.classList.add('on');mode=m;}
+function loadFiles(fl){
+  imgs=[];prev.innerHTML='';prev.style.display=fl.length?'flex':'none';
+  Array.from(fl).slice(0,20).forEach(f=>{
+    var r=new FileReader();
+    r.onload=e=>{imgs.push(e.target.result);prev.innerHTML+='<img src="'+e.target.result+'">';};
+    r.readAsDataURL(f);
+  });
+  if(fl.length===1)setMode('face',document.querySelectorAll('.chip')[1]);
+  if(fl.length>1)setMode('multi',document.querySelectorAll('.chip')[2]);
+}
+function addMsg(cls,html){var d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
+async function uploadImgBB(dataUrl){
+  var b64=dataUrl.split(',')[1];
+  var fd=new FormData();fd.append('image',b64);
+  var res=await fetch('https://'+'://imgbb.com,{method:'POST',body:fd});
+  var j=await res.json();
+  if(!j.success)throw new Error('Check your ImgBB API key');
+  return j.data.url;
+}
+async function run(){
+  var q=txt.value.trim();if(!q)return;
+  addMsg('user',q);txt.value='';
+  var box=addMsg('bot','Working...');
+  try{
+    if(mode==='chat'){
+      st.textContent='Thinking...';
+      var t=await (await fetch('https://'+'text.pollinations.ai/'+encodeURIComponent(q))).text();
+      box.textContent=t;st.textContent='Online - Ready';return;
+    }
+    var seed=Math.floor(Math.random()*999999);
+    var url='';
+    if((mode==='face'||mode==='multi')&&imgs.length){
+      st.textContent='Preparing reference photo(s)...';
+      var urls=[];
+      for(var i=0;i{box.innerHTML='Done!<img class="out" src="'+url+'"><a class="dl" href="'+url+'" target="_blank">Save Photo</a>';st.textContent='Online - Ready';chat.scrollTop=chat.scrollHeight;};
+    im.onerror=()=>{box.textContent='Server busy - click > to retry';st.textContent='Online - Ready';};
+    im.src=url;
+  }catch(e){box.textContent='Error: '+e.message;st.textContent='Online - Ready';}
+}
+</script>
+</body>
+</html>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
