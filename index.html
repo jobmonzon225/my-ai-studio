@@ -204,24 +204,23 @@ function toJpeg(file) {
   });
 }
   
-    function aiEdit(editMode, prompt, images) {
+      function aiEdit(editMode, prompt, images) {
     var seed = Math.floor(Math.random() * 999999);
-    var base = "https://" + "image.pollinations.ai/prompt/" + encodeURIComponent(prompt);
+    var base = "https://" + "image.pollinations.ai/prompt/" + encodeURIComponent(prompt + ", preserve exact face, facial structure, eyebrows, haircut, and identity from reference photo, crisp natural photorealistic lighting");
     return fetch(images[0])
       .then(function(r) { return r.blob(); })
       .then(function(blob) {
         var fd = new FormData();
-        fd.append("file", blob, "photo.jpg");
-        return fetch("https://" + "tmpfiles.org/api/v1/upload", { method: "POST", body: fd });
+        fd.append("files[]", blob, "photo.jpg");
+        return fetch("https://" + "uguu.se/upload", { method: "POST", body: fd });
       })
       .then(function(r) { return r.json(); })
       .then(function(j) {
-        var raw = j.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/");
-        return base + "?image=" + encodeURIComponent(raw) + "&model=flux&seed=" + seed + "&nologo=true";
-      })
-      .catch(function() {
-        return base + "?width=1024&height=1024&model=flux&seed=" + seed + "&nologo=true";
+        var raw = j.files[0].url;
+        return base + "?image=" + encodeURIComponent(raw) + "&model=kontext&seed=" + seed + "&nologo=true";
       });
+  }
+
   }
 
 function doChat(q, bDiv) {
