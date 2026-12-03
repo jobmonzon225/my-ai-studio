@@ -204,20 +204,21 @@ function toJpeg(file) {
   });
 }
 
-function aiEdit(editMode, prompt, images) {
-  return fetch("/api/edit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ mode: editMode, prompt: prompt, images: images })
-  })
-    .then(function(r) { return r.text(); })
-    .then(function(t) {
-      var data;
-      try { data = JSON.parse(t.trim()); } catch (e) { throw new Error("AI service unavailable - please try again."); }
-      if (!data.image) throw new Error(data.error || "No image returned.");
-      return data.image;
-    });
-}
+  function aiEditCell(editMode, prompt, images) {
+    return fetch(images[0])
+      .then(function(r) { return r.blob(); })
+      .then(function(blob) {
+        var fd = new FormData();
+        fd.append("reqtype", "fileupload");
+        fd.append("fileToUpload", blob, "photo.jpg");
+        return fetch("https://" + "catbox.moe/user/api.php", { method: "POST", body: fd });
+      })
+      .then(function(r) { return r.text(); })
+      .then(function(url) {
+        var seed = Math.floor(Math.random() * 999999);
+        return "https://" + "image.pollinations.ai/prompt/" + encodeURIComponent(prompt) + "?image=" + encodeURIComponent(url.trim()) + "&model=flux&seed=" + seed + "&nologo=true";
+      });
+  }
 
 function doChat(q, bDiv) {
   setStatus("Thinking...");
