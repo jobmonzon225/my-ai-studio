@@ -178,10 +178,10 @@ function run() {
   chat.appendChild(bDiv);
   chat.scrollTop = chat.scrollHeight;
 
-  if (mode === "chat") {
+    if (mode === "chat") {
     st.innerText = "Thinking...";
     bDiv.innerText = "Thinking...";
-    fetch("https://pollinations.ai" + encodeURIComponent(q))
+    fetch("https://" + "text.pollinations.ai/" + encodeURIComponent(q))
       .then(function(r) { return r.text(); })
       .then(function(t) { bDiv.innerText = t; st.innerText = "Online - Ready"; })
       .catch(function() { bDiv.innerText = "Network error - retry"; st.innerText = "Online - Ready"; });
@@ -192,7 +192,7 @@ function run() {
     st.innerText = "Creating image...";
     bDiv.innerText = "Creating your image (5-15 seconds)...";
     var seed = Math.floor(Math.random() * 999999);
-    var u = "https://pollinations.ai" + encodeURIComponent(q) + "?width=1024&height=1024&seed=" + seed + "&nologo=true";
+    var u = "https://" + "image.pollinations.ai/prompt/" + encodeURIComponent(q) + "?width=1024&height=1024&seed=" + seed + "&nologo=true";
     var pic = new Image();
     pic.onload = function() {
       bDiv.innerHTML = "Done!<img class='simg' src='" + u + "'><a class='dl' href='" + u + "' target='_blank' download='ai-art.jpg'>Save Photo</a>";
@@ -206,6 +206,8 @@ function run() {
     pic.src = u;
     return;
   }
+
+
 
   if (list.length === 0) {
     bDiv.innerHTML = "Tap <b>+</b> first to select 1 to 100 photos!";
