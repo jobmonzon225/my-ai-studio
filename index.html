@@ -78,23 +78,25 @@
     <input type="file" id="fIn" accept="image/*" multiple style="display:none" onchange="window.aiFiles=Array.from(this.files).slice(0,100);var b=document.getElementById('pBar');var t=document.getElementById('thumbs');t.innerHTML='';if(window.aiFiles.length){b.style.display='flex';document.getElementById('pCount').innerText=window.aiFiles.length+' / 100 photos selected';window.aiFiles.forEach(function(f){var i=document.createElement('img');i.src=URL.createObjectURL(f);t.appendChild(i);});if(window.aiFiles.length>1){document.getElementById('m-multi').click();}else{document.getElementById('m-face').click();}}">
     <button type="button" class="plus" onclick="document.getElementById('fIn').click()">+</button>
     <input type="text" id="txt" placeholder="Message Meta AI or describe an image..." onkeydown="if(event.key==='Enter')document.getElementById('sendBtn').click()">
-    <button type="button" class="send" id="sendBtn" onclick="runAI()">➤</button>
+    <button type="button" class="send" id="sendBtn" onclick="window.sendAction()">➤</button>
   </div>
 
   <script>
     window.aiMode = "imagine";
     window.aiFiles = [];
-    function runAI() {
-      var inp = document.getElementById("txt");
-      var chat = document.getElementById("chat");
-      var st = document.getElementById("stat");
-      var q = inp.value.trim();
-      var list = (window.aiFiles || []).slice();
-      if (!q && !list.length) return;
 
-      var uDiv = document.createElement("div");
-      uDiv.className = "msg user";
-      uDiv.innerText = q || ("Selected " + list.length + " photo(s)");
-      chat.appendChild(uDiv);
+    window.sendAction = function() {
+      try {
+        var inp = document.getElementById("txt");
+        var chat = document.getElementById("chat");
+        var st = document.getElementById("stat");
+        var q = inp.value.trim();
+        var list = (window.aiFiles || []).slice();
 
-      inp.value = "";
+        if (!q && !list.length) {
+          alert("Type a prompt or tap + to select photos first!");
+          return;
+        }
+
+        var uDiv = document.createElement("div");
+        uDiv.className = "msg user";
