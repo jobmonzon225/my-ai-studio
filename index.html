@@ -6,48 +6,43 @@
   <title>Universal AI Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    :root { --bg: #0b141a; --header: #202c33; --bot: #202c33; --user: #005c4b; --acc: #00a884; --acctxt: #0b141a; --inp: #2a3942; --bdr: #2a3942; --txt: #e9edef; --sub: #8696a0; }
-    body.theme-gemini { --bg: #131314; --header: #1e1f20; --bot: #1e1f20; --user: #282a2c; --acc: #8ab4f8; --acctxt: #131314; --inp: #1e1f20; --bdr: #3c4043; --txt: #e3e3e3; --sub: #9aa0a6; }
-    body.theme-google { --bg: #101214; --header: #171717; --bot: #1f2124; --user: #28292c; --acc: #4285f4; --acctxt: #ffffff; --inp: #202124; --bdr: #3c4043; --txt: #e8eaed; --sub: #9aa0a6; }
-    body { background: var(--bg); color: var(--txt); height: 100dvh; display: flex; flex-direction: column; max-width: 720px; margin: auto; }
-    .top-bar { background: #000; padding: 8px; display: flex; justify-content: center; gap: 8px; border-bottom: 1px solid var(--bdr); }
+    body { background: #0b141a; color: #e9edef; height: 100dvh; display: flex; flex-direction: column; max-width: 720px; margin: auto; }
+    .top-bar { background: #000; padding: 8px; display: flex; justify-content: center; gap: 8px; border-bottom: 1px solid #2a3942; }
     .t-btn { background: #1c1c1e; color: #aaa; border: 1px solid #333; padding: 6px 14px; border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .t-btn.active { background: var(--acc); color: var(--acctxt); border-color: var(--acc); }
-    .hdr { background: var(--header); padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--bdr); }
-    .av { width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: var(--acctxt); display: flex; align-items: center; justify-content: center; font-weight: bold; }
-    body.theme-gemini .av { background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570); color: #fff; }
-    body.theme-google .av { background: conic-gradient(#ea4335 0 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg); color: #fff; }
+    .t-btn.active { background: #00a884; color: #0b141a; border-color: #00a884; }
+    .hdr { background: #202c33; padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid #2a3942; }
+    .av { width: 40px; height: 40px; border-radius: 50%; background: #00a884; color: #0b141a; display: flex; align-items: center; justify-content: center; font-weight: bold; }
     .hdr h1 { font-size: 16px; }
-    .hdr p { font-size: 12px; color: var(--acc); }
+    .hdr p { font-size: 12px; color: #00a884; }
     .chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .msg { max-width: 85%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.45; }
-    .bot { background: var(--bot); align-self: flex-start; border: 1px solid var(--bdr); }
-    .user { background: var(--user); align-self: flex-end; }
+    .bot { background: #202c33; align-self: flex-start; border: 1px solid #2a3942; }
+    .user { background: #005c4b; align-self: flex-end; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-top: 8px; }
     .grid img, .s-img { width: 100%; border-radius: 10px; display: block; margin-top: 6px; }
-    .dl { display: inline-block; margin-top: 8px; padding: 7px 14px; background: var(--acc); color: var(--acctxt); text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold; }
-    .modes { background: var(--header); padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--bdr); }
-    .chip { background: var(--bg); color: var(--sub); border: 1px solid var(--bdr); padding: 6px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
-    .chip.active { background: var(--acc); color: var(--acctxt); font-weight: bold; border-color: var(--acc); }
-    #pBar { display: none; background: var(--header); padding: 8px 12px; border-top: 1px solid var(--bdr); flex-direction: column; gap: 6px; }
-    .p-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--acc); font-weight: bold; }
+    .dl { display: inline-block; margin-top: 8px; padding: 7px 14px; background: #00a884; color: #0b141a; text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold; }
+    .modes { background: #202c33; padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid #2a3942; }
+    .chip { background: #0b141a; color: #8696a0; border: 1px solid #2a3942; padding: 6px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+    .chip.active { background: #00a884; color: #0b141a; font-weight: bold; border-color: #00a884; }
+    #pBar { display: none; background: #202c33; padding: 8px 12px; border-top: 1px solid #2a3942; flex-direction: column; gap: 6px; }
+    .p-top { display: flex; justify-content: space-between; font-size: 12px; color: #00a884; font-weight: bold; }
     .thumbs { display: flex; gap: 6px; overflow-x: auto; }
-    .thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--acc); }
-    .inp-bar { background: var(--header); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
-    .plus { background: var(--inp); border: 1px solid var(--bdr); color: var(--txt); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; }
-    #txt { flex: 1; background: var(--inp); border: 1px solid var(--bdr); color: var(--txt); padding: 11px 16px; border-radius: 24px; font-size: 15px; outline: none; }
-    .send { background: var(--acc); border: none; color: var(--acctxt); width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; }
+    .thumbs img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid #00a884; }
+    .inp-bar { background: #202c33; padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+    .plus { background: #2a3942; border: 1px solid #3c4043; color: #fff; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; }
+    #txt { flex: 1; background: #2a3942; border: 1px solid #3c4043; color: #fff; padding: 11px 16px; border-radius: 24px; font-size: 15px; outline: none; }
+    .send { background: #00a884; border: none; color: #0b141a; width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; }
   </style>
 </head>
-<body class="theme-whatsapp">
+<body>
 
   <div class="top-bar">
-    <button type="button" class="t-btn active" id="t-whatsapp" onclick="switchTheme('whatsapp','Meta AI Studio','AI','Message Meta AI...')">WhatsApp Meta AI</button>
-    <button type="button" class="t-btn" id="t-gemini" onclick="switchTheme('gemini','Gemini AI Studio','✦','Enter a prompt for Gemini...')">Gemini AI</button>
-    <button type="button" class="t-btn" id="t-google" onclick="switchTheme('google','Google AI Mode','G','Ask anything or generate images...')">Google AI Mode</button>
+    <button type="button" class="t-btn active" id="t-wa" onclick="document.body.style.background='#0b141a';document.getElementById('hdr').style.background='#202c33';document.getElementById('title').innerText='Meta AI Studio';document.getElementById('av').innerText='AI';document.getElementById('av').style.background='#00a884';this.style.background='#00a884';this.style.color='#000';document.getElementById('t-gem').style.background='#1c1c1e';document.getElementById('t-gem').style.color='#aaa';document.getElementById('t-goo').style.background='#1c1c1e';document.getElementById('t-goo').style.color='#aaa';">WhatsApp Meta AI</button>
+    <button type="button" class="t-btn" id="t-gem" onclick="document.body.style.background='#131314';document.getElementById('hdr').style.background='#1e1f20';document.getElementById('title').innerText='Gemini AI Studio';document.getElementById('av').innerText='✦';document.getElementById('av').style.background='#8ab4f8';this.style.background='#8ab4f8';this.style.color='#000';document.getElementById('t-wa').style.background='#1c1c1e';document.getElementById('t-wa').style.color='#aaa';document.getElementById('t-goo').style.background='#1c1c1e';document.getElementById('t-goo').style.color='#aaa';">Gemini AI</button>
+    <button type="button" class="t-btn" id="t-goo" onclick="document.body.style.background='#101214';document.getElementById('hdr').style.background='#171717';document.getElementById('title').innerText='Google AI Mode';document.getElementById('av').innerText='G';document.getElementById('av').style.background='#4285f4';this.style.background='#4285f4';this.style.color='#fff';document.getElementById('t-wa').style.background='#1c1c1e';document.getElementById('t-wa').style.color='#aaa';document.getElementById('t-gem').style.background='#1c1c1e';document.getElementById('t-gem').style.color='#aaa';">Google AI Mode</button>
   </div>
 
-  <div class="hdr">
+  <div class="hdr" id="hdr">
     <div class="av" id="av">AI</div>
     <div>
       <h1 id="title">Meta AI Studio</h1>
@@ -65,121 +60,41 @@
   </div>
 
   <div class="modes">
-    <button type="button" class="chip active" id="m-imagine" onclick="switchMode('imagine')">🎨 Imagine</button>
-    <button type="button" class="chip" id="m-face" onclick="switchMode('face')">🤳 Keep Face</button>
-    <button type="button" class="chip" id="m-multi" onclick="switchMode('multi')">🖼️ Multi-Photo Edit</button>
-    <button type="button" class="chip" id="m-chat" onclick="switchMode('chat')">💬 AI Chat / Search</button>
+    <button type="button" class="chip active" id="m-imagine" onclick="window.aiMode='imagine';this.style.background='#00a884';this.style.color='#000';document.getElementById('m-face').style.background='#0b141a';document.getElementById('m-face').style.color='#8696a0';document.getElementById('m-multi').style.background='#0b141a';document.getElementById('m-multi').style.color='#8696a0';document.getElementById('m-chat').style.background='#0b141a';document.getElementById('m-chat').style.color='#8696a0';">🎨 Imagine</button>
+    <button type="button" class="chip" id="m-face" onclick="window.aiMode='face';this.style.background='#00a884';this.style.color='#000';document.getElementById('m-imagine').style.background='#0b141a';document.getElementById('m-imagine').style.color='#8696a0';document.getElementById('m-multi').style.background='#0b141a';document.getElementById('m-multi').style.color='#8696a0';document.getElementById('m-chat').style.background='#0b141a';document.getElementById('m-chat').style.color='#8696a0';">🤳 Keep Face</button>
+    <button type="button" class="chip" id="m-multi" onclick="window.aiMode='multi';this.style.background='#00a884';this.style.color='#000';document.getElementById('m-imagine').style.background='#0b141a';document.getElementById('m-imagine').style.color='#8696a0';document.getElementById('m-face').style.background='#0b141a';document.getElementById('m-face').style.color='#8696a0';document.getElementById('m-chat').style.background='#0b141a';document.getElementById('m-chat').style.color='#8696a0';">🖼️ Multi-Photo Edit</button>
+    <button type="button" class="chip" id="m-chat" onclick="window.aiMode='chat';this.style.background='#00a884';this.style.color='#000';document.getElementById('m-imagine').style.background='#0b141a';document.getElementById('m-imagine').style.color='#8696a0';document.getElementById('m-face').style.background='#0b141a';document.getElementById('m-face').style.color='#8696a0';document.getElementById('m-multi').style.background='#0b141a';document.getElementById('m-multi').style.color='#8696a0';">💬 AI Chat / Search</button>
   </div>
 
   <div id="pBar">
     <div class="p-top">
       <span id="pCount">0 / 100 photos</span>
-      <span style="color:#ff6b6b;cursor:pointer;" onclick="resetPhotos()">Clear All ✕</span>
+      <span style="color:#ff6b6b;cursor:pointer;" onclick="window.aiFiles=[];document.getElementById('fIn').value='';document.getElementById('pBar').style.display='none';">Clear All ✕</span>
     </div>
     <div class="thumbs" id="thumbs"></div>
   </div>
 
   <div class="inp-bar">
-    <input type="file" id="fIn" accept="image/*" multiple style="display:none" onchange="addPhotos(this.files)">
+    <input type="file" id="fIn" accept="image/*" multiple style="display:none" onchange="window.aiFiles=Array.from(this.files).slice(0,100);var b=document.getElementById('pBar');var t=document.getElementById('thumbs');t.innerHTML='';if(window.aiFiles.length){b.style.display='flex';document.getElementById('pCount').innerText=window.aiFiles.length+' / 100 photos selected';window.aiFiles.forEach(function(f){var i=document.createElement('img');i.src=URL.createObjectURL(f);t.appendChild(i);});if(window.aiFiles.length>1){document.getElementById('m-multi').click();}else{document.getElementById('m-face').click();}}">
     <button type="button" class="plus" onclick="document.getElementById('fIn').click()">+</button>
-    <input type="text" id="txt" placeholder="Message Meta AI..." onkeydown="if(event.key==='Enter')sendMsg()">
-    <button type="button" class="send" onclick="sendMsg()">➤</button>
+    <input type="text" id="txt" placeholder="Message Meta AI or describe an image..." onkeydown="if(event.key==='Enter')document.getElementById('sendBtn').click()">
+    <button type="button" class="send" id="sendBtn" onclick="runAI()">➤</button>
   </div>
 
   <script>
-    var mode = "imagine";
-    var files = [];
-
-    function switchTheme(id, name, icon, ph) {
-      document.body.className = "theme-" + id;
-      document.getElementById("title").textContent = name;
-      document.getElementById("av").textContent = icon;
-      document.getElementById("txt").placeholder = ph;
-      ["whatsapp", "gemini", "google"].forEach(function(k) {
-        document.getElementById("t-" + k).classList.toggle("active", k === id);
-      });
-    }
-
-    function switchMode(m) {
-      mode = m;
-      ["imagine", "face", "multi", "chat"].forEach(function(k) {
-        document.getElementById("m-" + k).classList.toggle("active", k === m);
-      });
-    }
-
-    function addPhotos(list) {
-      for (var i = 0; i < list.length && files.length < 100; i++) {
-        files.push(list[i]);
-      }
-      drawThumbs();
-      if (mode === "imagine" || mode === "chat") {
-        switchMode(files.length > 1 ? "multi" : "face");
-      }
-    }
-
-    function drawThumbs() {
-      var bar = document.getElementById("pBar");
-      var box = document.getElementById("thumbs");
-      box.innerHTML = "";
-      if (!files.length) { bar.style.display = "none"; return; }
-      bar.style.display = "flex";
-      document.getElementById("pCount").textContent = files.length + " / 100 photos selected";
-      files.forEach(function(f) {
-        var im = document.createElement("img");
-        im.src = URL.createObjectURL(f);
-        box.appendChild(im);
-      });
-    }
-
-    function resetPhotos() {
-      files = [];
-      document.getElementById("fIn").value = "";
-      drawThumbs();
-    }
-
-    function postMsg(html, who, urls) {
-      var chat = document.getElementById("chat");
-      var d = document.createElement("div");
-      d.className = "msg " + who;
-      d.innerHTML = html;
-      if (urls && urls.length) {
-        var g = document.createElement("div");
-        g.className = "grid";
-        urls.forEach(function(u) {
-          var im = document.createElement("img");
-          im.src = u;
-          g.appendChild(im);
-        });
-        d.appendChild(g);
-      }
-      chat.appendChild(d);
-      chat.scrollTop = chat.scrollHeight;
-      return d;
-    }
-
-    function sendMsg() {
+    window.aiMode = "imagine";
+    window.aiFiles = [];
+    function runAI() {
       var inp = document.getElementById("txt");
-      var st = document.getElementById("stat");
       var chat = document.getElementById("chat");
+      var st = document.getElementById("stat");
       var q = inp.value.trim();
-      if (!q && !files.length) return;
+      var list = (window.aiFiles || []).slice();
+      if (!q && !list.length) return;
 
-      var previews = files.map(function(f) { return URL.createObjectURL(f); });
-      var batchFiles = files.slice();
-      postMsg(q || ("Selected " + batchFiles.length + " photo(s)"), "user", previews);
+      var uDiv = document.createElement("div");
+      uDiv.className = "msg user";
+      uDiv.innerText = q || ("Selected " + list.length + " photo(s)");
+      chat.appendChild(uDiv);
+
       inp.value = "";
-      resetPhotos();
-
-      if (mode === "chat") {
-        st.textContent = "thinking...";
-        var b = postMsg("Thinking...", "bot");
-        fetch("https://pollinations.ai" + encodeURIComponent(q))
-          .then(function(r) { return r.text(); })
-          .then(function(t) { b.textContent = t; st.textContent = "Online • Unlimited Free AI"; })
-          .catch(function() { b.textContent = "Network hiccup—try again!"; st.textContent = "Online • Unlimited Free AI"; });
-        return;
-      }
-
-      if (mode === "imagine") {
-        st.textContent = "generating image...";
-        var bImg = postMsg("🎨 Generating image...", "bot");
