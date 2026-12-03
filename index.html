@@ -24,7 +24,7 @@ body{background:#0b141a;color:#e9edef;height:100vh;display:flex;flex-direction:c
 .plus{background:#2a3942;border:1px solid #3b4a54;color:#e9edef;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
 #txt{flex:1;background:#2a3942;border:1px solid #3b4a54;color:#fff;padding:10px 14px;border-radius:20px;font-size:15px;outline:none}
 .send{background:#00a884;border:0;color:#000;width:40px;height:40px;border-radius:50%;font-size:18px;font-weight:bold;cursor:pointer}
-#prev{background:#182229;padding:6px 12px;display:none;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+#prev{background:#182229;padding:6px 12px;display:none;gap:6px;flex-wrap:wrap;align-items:center}
 #prev img{width:44px;height:44px;object-fit:cover;border-radius:6px}
 img.out{width:100%;max-width:460px;border-radius:10px;margin-top:8px;display:block}
 </style>
@@ -36,11 +36,12 @@ img.out{width:100%;max-width:460px;border-radius:10px;margin-top:8px;display:blo
   <button class="tbtn" onclick="setTheme(2,this)">Google AI Mode</button>
 </div>
 <div class="hdr"><div class="av" id="av">AI</div><div><b id="ttl">Meta AI Studio</b><br><small id="st" style="color:#00a884">Online - Ready</small></div></div>
-<div id="chat"><div class="msg bot">Ready! Pick Imagine, Keep Face (upload photo with +), or AI Chat below.</div></div>
+<div id="chat"><div class="msg bot">Ready! Pick Imagine, Keep Face, Multi-Photo Edit, or AI Chat below.</div></div>
 <div id="prev"></div>
 <div class="modes">
   <button class="chip on" onclick="setMode('imagine',this)">Imagine</button>
   <button class="chip" onclick="setMode('face',this)">Keep Face</button>
+  <button class="chip" onclick="setMode('multi',this)">Multi-Photo Edit</button>
   <button class="chip" onclick="setMode('chat',this)">AI Chat / Search</button>
 </div>
 <div class="bar">
@@ -50,6 +51,7 @@ img.out{width:100%;max-width:460px;border-radius:10px;margin-top:8px;display:blo
   <button class="send" onclick="run()">&gt;</button>
 </div>
 <script>
+var IMGBB_KEY = '1395c5ddd3dae7873c5b18f6f488444b';
 var mode='imagine',imgs=[];
 function setTheme(i,b){
   document.querySelectorAll('.tbtn').forEach(x=>x.classList.remove('on'));b.classList.add('on');
@@ -64,16 +66,17 @@ function loadFiles(fl){
     r.onload=e=>{imgs.push(e.target.result);prev.innerHTML+='<img src="'+e.target.result+'">';};
     r.readAsDataURL(f);
   });
-  if(fl.length&&mode==='imagine')setMode('face',document.querySelectorAll('.chip')[1]);
+  if(fl.length===1)setMode('face',document.querySelectorAll('.chip')[1]);
+  if(fl.length>1)setMode('multi',document.querySelectorAll('.chip')[2]);
 }
 function addMsg(cls,html){var d=document.createElement('div');d.className='msg '+cls;d.innerHTML=html;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d;}
-async function uploadRef(dataUrl){
-  var b=await (await fetch(dataUrl)).blob();
-  var fd=new FormData();fd.append('reqtype','fileupload');fd.append('fileToUpload',b,'ref.jpg');
-  var res=await fetch('https://'+'corsproxy.io/?'+encodeURIComponent('https://'+'catbox.moe/user/api.php'),{method:'POST',body:fd});
-  var u=(await res.text()).trim();
-  if(!u.startsWith('http'))throw new Error('Upload failed');
-  return u;
+async function uploadImgBB(dataUrl){
+  var b64=dataUrl.split(',')[1];
+  var fd=new FormData();fd.append('image',b64);
+  var res=await fetch('https://'+'://imgbb.com,{method:'POST',body:fd});
+  var j=await res.json();
+  if(!j.success)throw new Error('Check your ImgBB API key');
+  return j.data.url;
 }
 async function run(){
   var q=txt.value.trim();if(!q)return;
@@ -87,17 +90,10 @@ async function run(){
     }
     var seed=Math.floor(Math.random()*999999);
     var url='';
-    if(mode==='face'&&imgs.length){
-      st.textContent='Uploading reference face...';
-      var ref=await uploadRef(imgs[0]);
-      st.textContent='Generating face-locked image...';
-      url='https://'+'image.pollinations.ai/prompt/'+encodeURIComponent(q+', keep exact same face, facial features, eyebrows, hairstyle, and identity from reference photo')+'?image='+encodeURIComponent(ref)+'&model=kontext&seed='+seed+'&nologo=true';
-    }else{
-      st.textContent='Creating image...';
-      url='https://'+'image.pollinations.ai/prompt/'+encodeURIComponent(q)+'?width=1024&height=1024&seed='+seed+'&nologo=true';
-    }
-    var im=new Image();
-    im.onload=()=>{box.innerHTML='Done!<img class="out" src="'+url+'"><a class="dl" href="'+url+'" target="_blank">Save Photo</a>';st.textContent='Online - Ready';chat.scrollTop=chat.scrollHeight;};
+    if((mode==='face'||mode==='multi')&&imgs.length){
+      st.textContent='Preparing reference photo(s)...';
+      var urls=[];
+      for(var i=0;i{box.innerHTML='Done!<img class="out" src="'+url+'"><a class="dl" href="'+url+'" target="_blank">Save Photo</a>';st.textContent='Online - Ready';chat.scrollTop=chat.scrollHeight;};
     im.onerror=()=>{box.textContent='Server busy - click > to retry';st.textContent='Online - Ready';};
     im.src=url;
   }catch(e){box.textContent='Error: '+e.message;st.textContent='Online - Ready';}
