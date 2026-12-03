@@ -204,9 +204,10 @@ function toJpeg(file) {
   });
 }
   
-      function aiEdit(editMode, prompt, images) {
+        function aiEdit(editMode, prompt, images) {
     var seed = Math.floor(Math.random() * 999999);
-    var base = "https://" + "image.pollinations.ai/prompt/" + encodeURIComponent(prompt + ", preserve exact face, facial structure, eyebrows, haircut, and identity from reference photo, crisp natural photorealistic lighting");
+    var p = encodeURIComponent(prompt + ", preserve exact face and identity from reference photo");
+    var base = "https://" + "image.pollinations.ai/prompt/" + p;
     return fetch(images[0])
       .then(function(r) { return r.blob(); })
       .then(function(blob) {
@@ -220,7 +221,6 @@ function toJpeg(file) {
         return base + "?image=" + encodeURIComponent(raw) + "&model=kontext&seed=" + seed + "&nologo=true";
       });
   }
-
   }
 
 function doChat(q, bDiv) {
