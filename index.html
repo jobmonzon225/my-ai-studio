@@ -3,95 +3,62 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Universal AI Studio • WhatsApp • Gemini • Google AI</title>
+  <title>Universal AI Studio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-    
     :root {
-      --bg: #0b141a;
-      --header: #202c33;
-      --bot-bubble: #202c33;
-      --user-bubble: #005c4b;
-      --accent: #00a884;
-      --accent-text: #0b141a;
-      --input-bg: #2a3942;
-      --border: #2a3942;
-      --text: #e9edef;
-      --subtext: #8696a0;
+      --bg: #0b141a; --header: #202c33; --bot-bubble: #202c33; --user-bubble: #005c4b;
+      --accent: #00a884; --accent-text: #0b141a; --input-bg: #2a3942; --border: #2a3942;
+      --text: #e9edef; --subtext: #8696a0;
     }
-
     body.theme-gemini {
-      --bg: #131314;
-      --header: #1e1f20;
-      --bot-bubble: #1e1f20;
-      --user-bubble: #282a2c;
-      --accent: #8ab4f8;
-      --accent-text: #131314;
-      --input-bg: #1e1f20;
-      --border: #3c4043;
-      --text: #e3e3e3;
-      --subtext: #9aa0a6;
+      --bg: #131314; --header: #1e1f20; --bot-bubble: #1e1f20; --user-bubble: #282a2c;
+      --accent: #8ab4f8; --accent-text: #131314; --input-bg: #1e1f20; --border: #3c4043;
+      --text: #e3e3e3; --subtext: #9aa0a6;
     }
-
     body.theme-google {
-      --bg: #101214;
-      --header: #171717;
-      --bot-bubble: #1f2124;
-      --user-bubble: #28292c;
-      --accent: #4285f4;
-      --accent-text: #ffffff;
-      --input-bg: #202124;
-      --border: #3c4043;
-      --text: #e8eaed;
-      --subtext: #9aa0a6;
+      --bg: #101214; --header: #171717; --bot-bubble: #1f2124; --user-bubble: #28292c;
+      --accent: #4285f4; --accent-text: #ffffff; --input-bg: #202124; --border: #3c4043;
+      --text: #e8eaed; --subtext: #9aa0a6;
     }
-
-    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; max-width: 720px; margin: auto; transition: background 0.25s; }
-
-    .platform-bar { background: #000; padding: 6px 10px; display: flex; justify-content: center; gap: 6px; border-bottom: 1px solid var(--border); }
-    .plat-btn { background: #1c1c1e; color: #aaa; border: 1px solid #333; padding: 5px 12px; border-radius: 14px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    body { background: var(--bg); color: var(--text); height: 100dvh; display: flex; flex-direction: column; max-width: 720px; margin: auto; }
+    .platform-bar { background: #000; padding: 8px 10px; display: flex; justify-content: center; gap: 8px; border-bottom: 1px solid var(--border); position: relative; z-index: 10; }
+    .plat-btn { background: #1c1c1e; color: #aaa; border: 1px solid #333; padding: 6px 14px; border-radius: 16px; font-size: 12px; font-weight: 600; cursor: pointer; }
     .plat-btn.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
-
     .header { background: var(--header); padding: 12px 16px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
     .avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--accent-text); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 16px; flex-shrink: 0; }
     body.theme-gemini .avatar { background: linear-gradient(135deg, #4285f4, #9b72cb, #d96570); color: #fff; }
     body.theme-google .avatar { background: conic-gradient(#ea4335 0deg 90deg, #4285f4 90deg 180deg, #34a853 180deg 270deg, #fbbc05 270deg 360deg); color: #fff; }
     .header-info h1 { font-size: 16px; font-weight: 600; }
     .header-info p { font-size: 12px; color: var(--accent); }
-
     .chat-box { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
     .msg { max-width: 85%; padding: 12px 15px; border-radius: 16px; font-size: 15px; line-height: 1.45; word-wrap: break-word; }
     .msg.bot { background: var(--bot-bubble); align-self: flex-start; border-top-left-radius: 4px; border: 1px solid var(--border); }
     .msg.user { background: var(--user-bubble); align-self: flex-end; border-top-right-radius: 4px; }
     body.theme-google .msg { max-width: 100%; border-radius: 14px; }
-
     .img-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 6px; margin-top: 8px; }
     .img-grid img, .single-img { width: 100%; border-radius: 10px; display: block; border: 1px solid var(--border); }
     .dl-link { display: inline-block; margin-top: 8px; padding: 7px 14px; background: var(--accent); color: var(--accent-text); text-decoration: none; border-radius: 8px; font-size: 13px; font-weight: bold; }
-
-    .mode-bar { background: var(--header); padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border); }
+    .mode-bar { background: var(--header); padding: 8px 12px; display: flex; gap: 8px; overflow-x: auto; border-top: 1px solid var(--border); position: relative; z-index: 10; }
     .chip { background: var(--bg); color: var(--subtext); border: 1px solid var(--border); padding: 6px 12px; border-radius: 18px; font-size: 12px; white-space: nowrap; cursor: pointer; }
     .chip.active { background: var(--accent); color: var(--accent-text); font-weight: bold; border-color: var(--accent); }
-
     #multiPreviewBar { display: none; background: var(--header); padding: 8px 12px; border-top: 1px solid var(--border); flex-direction: column; gap: 6px; }
     .preview-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--accent); font-weight: 600; }
     .clear-all { background: none; border: none; color: #ff6b6b; font-size: 12px; cursor: pointer; font-weight: bold; }
     .thumb-strip { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
     .thumb-strip img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid var(--accent); flex-shrink: 0; }
-
-    .input-area { background: var(--header); padding: 10px 12px; display: flex; align-items: center; gap: 8px; }
+    .input-area { background: var(--header); padding: 10px 12px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 10; }
     .attach-btn { background: var(--input-bg); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     #promptInput { flex: 1; background: var(--input-bg); border: 1px solid var(--border); color: var(--text); padding: 11px 16px; border-radius: 24px; font-size: 15px; outline: none; }
     .send-btn { background: var(--accent); border: none; color: var(--accent-text); width: 42px; height: 42px; border-radius: 50%; font-size: 18px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .send-btn:disabled { opacity: 0.4; }
   </style>
 </head>
 <body class="theme-whatsapp">
 
   <div class="platform-bar">
-    <button class="plat-btn active" data-theme="whatsapp">WhatsApp Meta AI</button>
-    <button class="plat-btn" data-theme="gemini">Gemini AI</button>
-    <button class="plat-btn" data-theme="google">Google AI Mode</button>
+    <button type="button" class="plat-btn active" id="btn-whatsapp" onclick="setTheme('whatsapp')">WhatsApp Meta AI</button>
+    <button type="button" class="plat-btn" id="btn-gemini" onclick="setTheme('gemini')">Gemini AI</button>
+    <button type="button" class="plat-btn" id="btn-google" onclick="setTheme('google')">Google AI Mode</button>
   </div>
 
   <div class="header">
@@ -106,81 +73,84 @@
     <div class="msg bot">
       ✨ <b>All-in-One Free AI Studio Ready!</b><br><br>
       • <b>Switch Looks Above:</b> Tap <b>WhatsApp Meta AI</b>, <b>Gemini AI</b>, or <b>Google AI Mode</b> anytime.<br>
-      • <b>Multi-Photo Select (Up to 100):</b> Tap <b>+</b> to select multiple photos at once from your Photo Picker.<br>
-      • <b>Modes Below:</b> Use <b>Imagine</b>, <b>Keep Face</b>, <b>Edit / Multi-Photo</b>, or <b>AI Chat</b>.
+      • <b>Multi-Photo Select (Up to 100):</b> Tap <b>+</b> to select multiple photos at once.<br>
+      • <b>Modes Below:</b> Use <b>Imagine</b>, <b>Keep Face</b>, <b>Multi-Photo Edit</b>, or <b>AI Chat</b>.
     </div>
   </div>
 
   <div class="mode-bar">
-    <button class="chip active" data-mode="imagine">🎨 Imagine</button>
-    <button class="chip" data-mode="face">🤳 Keep Face</button>
-    <button class="chip" data-mode="multi">🖼️ Multi-Photo Edit</button>
-    <button class="chip" data-mode="chat">💬 AI Chat / Search</button>
+    <button type="button" class="chip active" id="mode-imagine" onclick="setMode('imagine')">🎨 Imagine</button>
+    <button type="button" class="chip" id="mode-face" onclick="setMode('face')">🤳 Keep Face</button>
+    <button type="button" class="chip" id="mode-multi" onclick="setMode('multi')">🖼️ Multi-Photo Edit</button>
+    <button type="button" class="chip" id="mode-chat" onclick="setMode('chat')">💬 AI Chat / Search</button>
   </div>
 
   <div id="multiPreviewBar">
     <div class="preview-top">
       <span id="photoCountText">0 / 100 photos selected</span>
-      <button type="button" class="clear-all" id="clearAllBtn">Clear All ✕</button>
+      <button type="button" class="clear-all" onclick="clearPhotos()">Clear All ✕</button>
     </div>
     <div class="thumb-strip" id="thumbStrip"></div>
   </div>
 
   <div class="input-area">
-    <input type="file" id="fileInput" accept="image/*" multiple style="display:none;">
-    <button type="button" class="attach-btn" id="attachBtn" title="Select up to 100 photos">+</button>
-    <input type="text" id="promptInput" placeholder="Ask AI or describe your image...">
-    <button type="button" class="send-btn" id="sendBtn">➤</button>
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none;" onchange="handleFiles(this.files)">
+    <button type="button" class="attach-btn" onclick="document.getElementById('fileInput').click()">+</button>
+    <input type="text" id="promptInput" placeholder="Message Meta AI or describe an image..." onkeydown="if(event.key==='Enter') handleSend()">
+    <button type="button" class="send-btn" id="sendBtn" onclick="handleSend()">➤</button>
   </div>
 
   <script>
-    let currentMode = "imagine";
-    let selectedFiles = [];
-    const MAX_PHOTOS = 100;
+    var currentMode = "imagine";
+    var selectedFiles = [];
+    var MAX_PHOTOS = 100;
 
-    const chatBox = document.getElementById("chatBox");
-    const promptInput = document.getElementById("promptInput");
-    const sendBtn = document.getElementById("sendBtn");
-    const fileInput = document.getElementById("fileInput");
-    const multiPreviewBar = document.getElementById("multiPreviewBar");
-    const photoCountText = document.getElementById("photoCountText");
-    const thumbStrip = document.getElementById("thumbStrip");
-    const statusText = document.getElementById("statusText");
+    function setTheme(t) {
+      document.body.className = "theme-" + t;
+      document.getElementById("btn-whatsapp").classList.remove("active");
+      document.getElementById("btn-gemini").classList.remove("active");
+      document.getElementById("btn-google").classList.remove("active");
+      document.getElementById("btn-" + t).classList.add("active");
 
-    document.querySelectorAll(".plat-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".plat-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const t = btn.dataset.theme;
-        document.body.className = "theme-" + t;
-        if (t === "whatsapp") {
-          document.getElementById("brandTitle").innerText = "Meta AI Studio";
-          document.getElementById("brandAvatar").innerText = "AI";
-          promptInput.placeholder = "Message Meta AI or describe an image...";
-        } else if (t === "gemini") {
-          document.getElementById("brandTitle").innerText = "Gemini AI Studio";
-          document.getElementById("brandAvatar").innerText = "✦";
-          promptInput.placeholder = "Enter a prompt for Gemini...";
-        } else {
-          document.getElementById("brandTitle").innerText = "Google AI Mode";
-          document.getElementById("brandAvatar").innerText = "G";
-          promptInput.placeholder = "Ask anything or generate images...";
-        }
-      });
-    });
+      var title = document.getElementById("brandTitle");
+      var avatar = document.getElementById("brandAvatar");
+      var input = document.getElementById("promptInput");
 
-    document.querySelectorAll(".chip").forEach(chip => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-        chip.classList.add("active");
-        currentMode = chip.dataset.mode;
-      });
-    });
+      if (t === "whatsapp") {
+        title.innerText = "Meta AI Studio";
+        avatar.innerText = "AI";
+        input.placeholder = "Message Meta AI or describe an image...";
+      } else if (t === "gemini") {
+        title.innerText = "Gemini AI Studio";
+        avatar.innerText = "✦";
+        input.placeholder = "Enter a prompt for Gemini...";
+      } else {
+        title.innerText = "Google AI Mode";
+        avatar.innerText = "G";
+        input.placeholder = "Ask anything or generate images...";
+      }
+    }
 
-    document.getElementById("attachBtn").addEventListener("click", () => fileInput.click());
-    fileInput.addEventListener("change", () => {
-      const incoming = Array.from(fileInput.files);
+    function setMode(m) {
+      currentMode = m;
+      document.getElementById("mode-imagine").classList.remove("active");
+      document.getElementById("mode-face").classList.remove("active");
+      document.getElementById("mode-multi").classList.remove("active");
+      document.getElementById("mode-chat").classList.remove("active");
+      document.getElementById("mode-" + m).classList.add("active");
+    }
+
+    function handleFiles(fileList) {
+      var incoming = Array.prototype.slice.call(fileList);
       if (!incoming.length) return;
-
-      const combined = [...selectedFiles, ...incoming];
+      var combined = selectedFiles.concat(incoming);
       if (combined.length > MAX_PHOTOS) {
+        alert("Maximum limit is " + MAX_PHOTOS + " photos per multi-select session.");
+      }
+      selectedFiles = combined.slice(0, MAX_PHOTOS);
+      renderThumbnails();
+      if (currentMode === "imagine" || currentMode === "chat") {
+        setMode(selectedFiles.length > 1 ? "multi" : "face");
+      }
+    }
+
