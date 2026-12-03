@@ -203,8 +203,8 @@ function toJpeg(file) {
     img.src = url;
   });
 }
-
-  function aiEditCell(editMode, prompt, images) {
+  
+  function aiEdit(editMode, prompt, images) {
     return fetch(images[0])
       .then(function(r) { return r.blob(); })
       .then(function(blob) {
